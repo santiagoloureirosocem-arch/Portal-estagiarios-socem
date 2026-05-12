@@ -20,21 +20,21 @@ import { toast } from "sonner";
 export default function Dashboard() {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
-  const { data: stats } = trpc.dashboard.getStats.useQuery();
+  const { data: stats } = trpc.dashboard.metrics.useQuery();
   const { data: plans } = trpc.plans.list.useQuery();
   const { data: users } = trpc.users.list.useQuery();
-  const deletePlanMutation = trpc.plans.delete.useMutation();
+  // const deletePlanMutation = trpc.plans.delete.useMutation();
 
-  const handleDeletePlan = async (planId: number) => {
-    if (confirm("Tem a certeza que deseja eliminar este plano?")) {
-      try {
-        await deletePlanMutation.mutateAsync({ id: planId });
-        toast.success("Plano eliminado com sucesso");
-      } catch (error) {
-        toast.error("Erro ao eliminar plano");
-      }
-    }
-  };
+  // const handleDeletePlan = async (planId: number) => {
+  //   if (confirm("Tem a certeza que deseja eliminar este plano?")) {
+  //     try {
+  //       await deletePlanMutation.mutateAsync({ id: planId });
+  //       toast.success("Plano eliminado com sucesso");
+  //     } catch (error) {
+  //       toast.error("Erro ao eliminar plano");
+  //     }
+  //   }
+  // };
 
   return (
     <DashboardLayout title="Portal de Estagiários SOCEM">
