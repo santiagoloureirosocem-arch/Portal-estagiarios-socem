@@ -42,7 +42,7 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
-      <Route path={"/dashboard"} component={() => <ProtectedRoute component={Dashboard} adminOnly />} />
+      <Route path={"/dashboard"} component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path={"/users"} component={() => <ProtectedRoute component={Users} adminOnly />} />
       <Route path={"/plans"} component={() => <ProtectedRoute component={Plans} />} />
       <Route path={"/plans/:id"} component={() => <ProtectedRoute component={PlanDetail} />} />

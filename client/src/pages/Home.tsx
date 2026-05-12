@@ -1,11 +1,15 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useLocation } from "wouter";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 export default function Home() {
   const { user, loading } = useAuth();
   const [, setLocation] = useLocation();
+  const [isCreatingUser, setIsCreatingUser] = useState(false);
+  const createUserMutation = trpc.users.create.useMutation();
 
   useEffect(() => {
     if (!loading && user) {
@@ -17,6 +21,29 @@ export default function Home() {
       }
     }
   }, [user, loading, setLocation]);
+
+  const handleEnter = async () => {
+    setIsCreatingUser(true);
+    try {
+      // Criar um utilizador de teste para demonstração
+      await createUserMutation.mutateAsync({
+        name: "Utilizador Demo",
+        email: "demo@socem.pt",
+        role: "admin",
+      });
+      
+      // Aguardar um pouco e depois redirecionar
+      setTimeout(() => {
+        setLocation('/dashboard');
+      }, 500);
+    } catch (error) {
+      // Se o utilizador já existe, apenas redirecionar
+      console.log("Utilizador já existe ou erro:", error);
+      setLocation('/dashboard');
+    } finally {
+      setIsCreatingUser(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -46,18 +73,26 @@ export default function Home() {
 
             {/* Login Info */}
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-2">
-              <p className="text-sm font-medium text-blue-900">Acesso Restrito</p>
+              <p className="text-sm font-medium text-blue-900">Modo Demonstração</p>
               <p className="text-xs text-blue-700">
-                Esta aplicação requer autenticação. Clique no botão abaixo para fazer login com a sua conta.
+                Clique no botão abaixo para entrar na aplicação com uma conta de demonstração.
               </p>
             </div>
 
             {/* Login Button */}
             <button
-              onClick={() => setLocation('/dashboard')}
-              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl active:scale-95 cursor-pointer"
+              onClick={handleEnter}
+              disabled={isCreatingUser}
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-blue-400 disabled:to-blue-500 text-white font-semibold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl active:scale-95 cursor-pointer flex items-center justify-center gap-2"
             >
-              Entrar na Aplicação
+              {isCreatingUser ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Carregando...
+                </>
+              ) : (
+                "Entrar na Aplicação"
+              )}
             </button>
 
             {/* Info */}
