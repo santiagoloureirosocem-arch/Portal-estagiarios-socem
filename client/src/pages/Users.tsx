@@ -97,8 +97,8 @@ export default function Users() {
         {/* Cabeçalho */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Utilizadores</h1>
-            <p className="text-slate-500 mt-1">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Utilizadores</h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-1">
               {users?.length || 0} utilizador(es) registado(s)
             </p>
           </div>
@@ -117,14 +117,14 @@ export default function Users() {
 
         {/* Formulário */}
         {showForm && (
-          <Card className="p-6 bg-blue-50 border-blue-200">
-            <h2 className="text-lg font-bold text-slate-900 mb-4">
+          <Card className="p-6 bg-blue-50 dark:bg-blue-900 border-blue-200 dark:border-blue-700">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">
               {editingId ? "Editar Utilizador" : "Novo Utilizador"}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                     Nome *
                   </label>
                   <Input
@@ -138,7 +138,7 @@ export default function Users() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                     Email *
                   </label>
                   <Input

@@ -41,11 +41,11 @@ export default function Dashboard() {
       <div className="space-y-6">
         {/* Estatísticas */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <Card className="p-6 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+          <Card className="p-6 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900 dark:to-blue-800 border-blue-200 dark:border-blue-700">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-600 font-medium">Estagiários Ativos</p>
-                <p className="text-3xl font-bold text-slate-900 mt-2">
+                <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">Estagiários Ativos</p>
+                <p className="text-3xl font-bold text-slate-900 dark:text-slate-100 mt-2">
                   {stats?.activeInterns || 0}
                 </p>
               </div>
@@ -53,11 +53,11 @@ export default function Dashboard() {
             </div>
           </Card>
 
-          <Card className="p-6 bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+          <Card className="p-6 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 border-green-200 dark:border-green-700">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-600 font-medium">Planos em Curso</p>
-                <p className="text-3xl font-bold text-slate-900 mt-2">
+                <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">Planos em Curso</p>
+                <p className="text-3xl font-bold text-slate-900 dark:text-slate-100 mt-2">
                   {stats?.activePlans || 0}
                 </p>
               </div>
@@ -65,11 +65,11 @@ export default function Dashboard() {
             </div>
           </Card>
 
-          <Card className="p-6 bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+          <Card className="p-6 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900 dark:to-orange-800 border-orange-200 dark:border-orange-700">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-600 font-medium">Tarefas Pendentes</p>
-                <p className="text-3xl font-bold text-slate-900 mt-2">
+                <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">Tarefas Pendentes</p>
+                <p className="text-3xl font-bold text-slate-900 dark:text-slate-100 mt-2">
                   {stats?.pendingTasks || 0}
                 </p>
               </div>

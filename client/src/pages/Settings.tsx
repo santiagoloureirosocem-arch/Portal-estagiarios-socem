@@ -73,7 +73,7 @@ export default function Settings() {
 
         {/* Tema */}
         <Card className="p-6">
-          <h2 className="text-xl font-semibold text-slate-900 mb-4 flex items-center gap-2">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
             {theme === 'dark' ? (
               <Moon className="h-5 w-5 text-indigo-600" />
             ) : (
