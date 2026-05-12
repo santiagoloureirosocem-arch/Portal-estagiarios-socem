@@ -2,17 +2,26 @@ import DashboardLayout from "@/components/DashboardLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { Bell, Lock, User, Shield } from "lucide-react";
+import { useTheme } from "@/contexts/ThemeContext";
+import { Bell, Lock, User, Shield, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 export default function Settings() {
   const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [emailDigest, setEmailDigest] = useState(true);
 
   const handleSaveSettings = () => {
     toast.success("Definições guardadas com sucesso");
+  };
+
+  const handleToggleTheme = () => {
+    if (toggleTheme) {
+      toggleTheme();
+      toast.success(`Tema alterado para ${theme === 'light' ? 'escuro' : 'claro'}`);
+    }
   };
 
   return (
@@ -27,7 +36,7 @@ export default function Settings() {
 
         {/* Perfil */}
         <Card className="p-6">
-          <h2 className="text-xl font-semibold text-slate-900 mb-4 flex items-center gap-2">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
             <User className="h-5 w-5 text-blue-600" />
             Perfil
           </h2>
@@ -62,9 +71,53 @@ export default function Settings() {
           </div>
         </Card>
 
-        {/* Notificações */}
+        {/* Tema */}
         <Card className="p-6">
           <h2 className="text-xl font-semibold text-slate-900 mb-4 flex items-center gap-2">
+            {theme === 'dark' ? (
+              <Moon className="h-5 w-5 text-indigo-600" />
+            ) : (
+              <Sun className="h-5 w-5 text-yellow-600" />
+            )}
+            Aparência
+          </h2>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div>
+                <p className="font-medium text-slate-900 dark:text-slate-100">
+                  Tema da Aplicação
+                </p>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  {theme === 'light' ? 'Tema Claro' : 'Tema Escuro'}
+                </p>
+              </div>
+              <Button
+                onClick={handleToggleTheme}
+                variant="outline"
+                className="gap-2"
+              >
+                {theme === 'light' ? (
+                  <>
+                    <Moon className="h-4 w-4" />
+                    Escuro
+                  </>
+                ) : (
+                  <>
+                    <Sun className="h-4 w-4" />
+                    Claro
+                  </>
+                )}
+              </Button>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Alternar entre tema claro e escuro para melhor conforto visual
+            </p>
+          </div>
+        </Card>
+
+        {/* Notificações */}
+        <Card className="p-6">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
             <Bell className="h-5 w-5 text-orange-600" />
             Notificações
           </h2>
@@ -104,7 +157,7 @@ export default function Settings() {
 
         {/* Segurança */}
         <Card className="p-6">
-          <h2 className="text-xl font-semibold text-slate-900 mb-4 flex items-center gap-2">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
             <Lock className="h-5 w-5 text-red-600" />
             Segurança
           </h2>
@@ -124,7 +177,7 @@ export default function Settings() {
 
         {/* Privacidade */}
         <Card className="p-6">
-          <h2 className="text-xl font-semibold text-slate-900 mb-4">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4">
             Privacidade
           </h2>
           <div className="space-y-3 text-sm text-slate-700">
