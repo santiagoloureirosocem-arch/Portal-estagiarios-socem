@@ -12,6 +12,9 @@ import Plans from "./pages/Plans";
 import PlanDetail from "./pages/PlanDetail";
 import AssignPlan from "./pages/AssignPlan";
 import Profile from "./pages/Profile";
+import Help from "./pages/Help";
+import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
 
 function ProtectedRoute({ component: Component, adminOnly = false }: { component: any; adminOnly?: boolean }) {
   const { user, loading } = useAuth();
@@ -48,6 +51,11 @@ function Router() {
       <Route path={"/plans/:id"} component={() => <ProtectedRoute component={PlanDetail} />} />
       <Route path={"/assign-plan"} component={() => <ProtectedRoute component={AssignPlan} adminOnly />} />
       <Route path={"/profile"} component={() => <ProtectedRoute component={Profile} />} />
+      <Route path={"/help"} component={() => <ProtectedRoute component={Help} />} />
+      <Route path={"/reports"} component={() => <ProtectedRoute component={Reports} adminOnly />} />
+      <Route path={"/settings"} component={() => <ProtectedRoute component={Settings} />} />
+      <Route path={"/calendar"} component={() => <ProtectedRoute component={Dashboard} />} />
+      <Route path={"/tasks"} component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
